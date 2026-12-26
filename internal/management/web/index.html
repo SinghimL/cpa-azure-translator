@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azure Translator</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<main>
+<header><div class="title"><img src="__PLUGIN_LOGO__" width="32" height="32" alt=""><h1>Azure Translator</h1><span id="status">Locked</span></div><button type="button" id="lock" hidden>Lock settings</button></header>
+<div id="layout">
+<div id="controls">
+<section class="card">
+<div class="section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><h2>Translation settings</h2></div>
+<div id="overview">
+<p>Manage the endpoint, resource region and Azure subscription key. Only administrators can view or change these settings.</p>
+<button id="manage" type="button" aria-controls="gate" disabled>Manage settings</button>
+</div>
+<form id="gate" hidden autocomplete="off">
+<p>Use your CLIProxyAPI management key. It stays in memory until you lock settings or leave this page.</p>
+<label for="admin">Management key</label>
+<input id="admin" type="password" required autocomplete="off" spellcheck="false">
+<div class="row"><button type="submit">Unlock settings</button><button type="button" id="cancel">Cancel</button></div>
+</form>
+<form id="editor" hidden autocomplete="off">
+<label for="endpoint">Translation endpoint</label>
+<select id="endpoint">
+<option value="">Paused · No endpoint</option>
+<option value="global">Global</option>
+<option value="americas">Americas</option>
+<option value="asia-pacific">Asia Pacific</option>
+<option value="europe">Europe</option>
+</select>
+<p>Choose where Azure processes text. The plugin never switches endpoints automatically.</p>
+<label for="region">Resource region</label>
+<input id="region" maxlength="40" pattern="[a-z0-9]*" spellcheck="false" autocapitalize="off" placeholder="Optional for a global resource">
+<p>Use the region code from your Azure resource if it requires a region header.</p>
+<label for="key">Azure subscription key</label>
+<input id="key" type="password" autocomplete="new-password" minlength="16" maxlength="256" spellcheck="false">
+<p id="keyHint"></p>
+<div class="row"><button type="submit">Save settings</button><button type="button" id="remove" hidden>Remove key</button></div>
+</form>
+<p id="note" role="status" aria-live="polite"></p>
+</section>
+<section class="card" id="reference" aria-label="API reference">
+<div class="section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><h2>API reference</h2></div>
+<div class="row"><strong>POST</strong><code>/v1/chat/completions</code></div>
+<p>Use your gateway API key and the <code>azure-translator</code> model. Send one user message with a JSON string. Streaming is off.</p>
+<pre id="payload">{
+  "source": "es",
+  "target": "en",
+  "items": [
+    { "id": 1, "text": "Guardar cambios" },
+    { "id": 2, "text": "Cancelar" }
+  ]
+}</pre>
+<div class="row"><button type="button" id="copyRequest">Copy full request</button><span id="copyNote" role="status"></span></div>
+<details><summary>Full request and sample response</summary>
+<p>Request body</p><pre id="requestBody"></pre>
+<p>Decoded <code>choices[0].message.content</code></p>
+<pre>{
+  "items": [
+    { "id": 1, "text": "Save changes" },
+    { "id": 2, "text": "Cancel" }
+  ]
+}</pre></details>
+</section>
+</div>
+<section id="lookup" aria-label="Language Lookup">
+<div class="section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M9 3v2M5 8c1 4 4 7 8 9M13 5c0 5-4 10-10 13M13 21l4-10 4 10m-7-3h6"/></svg><h2>Language Lookup</h2><span id="count">Find a code</span></div>
+<div id="directory" aria-label="Language codes">
+<label for="search">Search by name or code</label>
+<input id="search" type="search" placeholder="Try Spanish, Español or es" autocomplete="off" spellcheck="false">
+<p>Copy a code for your request. Use <code>auto</code> only for the source language.</p>
+<div id="entries" role="list" aria-label="Matching languages"></div>
+<div class="row"><span id="lookupNote" role="status" aria-live="polite"></span><button id="refresh" type="button" disabled>Refresh list</button></div>
+<p id="refreshHint">Refresh uses your saved endpoint. No keys or search terms are sent to Azure.</p>
+</div>
+</section>
+</div>
+<footer>azure-translator · v__PLUGIN_VERSION__</footer>
+</main>
+<script type="application/json" id="languages">__PUBLIC_LANGUAGES__</script>
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>

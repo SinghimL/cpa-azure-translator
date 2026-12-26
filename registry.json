@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "plugins": [
+    {
+      "id": "azure-translator",
+      "name": "Azure Translator",
+      "description": "Translate text in batches through Chat Completions while preserving item IDs, order and line breaks.",
+      "author": "SinghimL",
+      "license": "MIT",
+      "repository": "https://github.com/SinghimL/cpa-azure-translator",
+      "logo": "https://raw.githubusercontent.com/SinghimL/cpa-azure-translator/main/internal/management/web/logo.svg",
+      "homepage": "https://github.com/SinghimL/cpa-azure-translator",
+      "tags": [
+        "provider",
+        "translation",
+        "batch"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+name: Build package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go run ./cmd/package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azure-translator-linux-amd64
+          path: |
+            dist/*.zip
+            dist/checksums.txt
+          if-no-files-found: error
+          compression-level: 0

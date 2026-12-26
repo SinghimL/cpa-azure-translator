@@ -1,0 +1,10 @@
+{
+  "model": "azure-translator",
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"source\":\"es\",\"target\":\"en\",\"items\":[{\"id\":7,\"text\":\"Guardar cambios\"},{\"id\":\"7\",\"text\":\"¿Cancelar la edición?\\r\\nSe perderán los cambios.\"}]}"
+    }
+  ]
+}

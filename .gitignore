@@ -1,0 +1,19 @@
+# Build artifacts
+/dist/
+*.exe
+*.so
+*.dll
+*.dylib
+*.zip
+
+# Configuration and credentials
+.env
+.env.*
+*.key
+*.pem
+/credentials/
+settings.json
+.settings-*
+
+# Logs
+*.log
